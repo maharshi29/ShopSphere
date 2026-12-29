@@ -11,7 +11,7 @@ from botocore.exceptions import BotoCoreError, ClientError
 from fastapi import APIRouter, HTTPException, Response, UploadFile
 
 from .config import cfg
-from .core import Database, Staff, User, require, token
+from .core import Database, OptionalUser, Staff, User, limit, require, token
 
 router = APIRouter(tags=["Media"])
 
@@ -122,12 +122,21 @@ def read(name: str):
 
 
 @router.get("/media/{name}")
-async def image(name: str):
+async def image(name: str, db: Database, user: OptionalUser):
+    # Unreferenced files and replaced profile photos must stop being accessible.
+    path = "/api/v1/media/" + name
+    if user.get("photo") != path:
+        await db.get(
+            """select 1 from images i join products p on p.id=i.product
+            where i.path=:path and not p.archived limit 1""",
+            path=path,
+        )
     return Response(await asyncio.to_thread(read, name), media_type="image/png")
 
 
 @router.post("/admin/products/{pid}/images")
 async def upload(pid: int, file: UploadFile, user: Staff, db: Database):
+    await limit(f"product-image:{user['id']}", 30)
     await db.get("select id from products where id=:p and not archived", p=pid)
     path = await asyncio.to_thread(store, await file.read(2000001))
     return await db.get(
@@ -139,6 +148,7 @@ async def upload(pid: int, file: UploadFile, user: Staff, db: Database):
 
 @router.post("/users/photo")
 async def photo(file: UploadFile, user: User, db: Database):
+    await limit(f"profile-photo:{user['id']}", 5)
     path = await asyncio.to_thread(store, await file.read(2000001))
     return await db.get(
         "update users set photo=:s where id=:id returning photo",

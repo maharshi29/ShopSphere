@@ -3451,6 +3451,11 @@
         ],
         "summary": "Image",
         "operationId": "image_api_v1_media__name__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "name",
@@ -4304,6 +4309,8 @@
         "properties": {
           "token": {
             "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
             "title": "Token"
           },
           "password": {
@@ -4505,6 +4512,8 @@
         "properties": {
           "token": {
             "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
             "title": "Token"
           }
         },

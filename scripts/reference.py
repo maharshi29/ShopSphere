@@ -15,7 +15,7 @@ spec = app.openapi()
 save("docs/openapi.json", spec)
 api = """# HTTP reference
 
-Use the interactive schema at /docs or /redoc. All prices and limits are integer paise. Supply JSON unless uploading a multipart file. A successful request returns the resource directly. An error includes success=false, error.code, error.message and request_id. Field validation reports field names without submitted secrets. The pending_order field on GET cart links a frozen basket to the order awaiting payment.
+Use the interactive schema at /docs or /redoc. All prices and limits are integer paise. Supply JSON unless uploading a multipart file. A successful request returns the resource directly. An error includes success=false, error.code, error.message and request_id. Validation failures omit submitted values and field names. The pending_order field on GET cart links a frozen basket to the order awaiting payment.
 
 ## Try a seeded account
 

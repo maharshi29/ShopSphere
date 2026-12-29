@@ -26,7 +26,7 @@ router = APIRouter(tags=["Identity"])
 hasher = PasswordHasher()
 # Give unknown accounts the same password verification work as a wrong password.
 _dummy_hash = hasher.hash(token())
-Password = Annotated[str, Field(min_length=10, max_length=128)]
+Password = Annotated[str, Field(min_length=10, max_length=128, repr=False)]
 Name = Annotated[str, Field(min_length=2, max_length=90)]
 
 
@@ -43,7 +43,7 @@ class Register(Credentials):
 
 
 class Code(Input):
-    token: str
+    token: str = Field(min_length=1, max_length=128, repr=False)
 
 
 class Reset(Code):
@@ -237,7 +237,7 @@ async def login(x: Credentials, db: Database, request: Request):
 async def refresh(x: Code, db: Database, request: Request):
     await limit_client(request, 120)
     s = await db.one(
-        """select s.id,s.uid from sessions s join users u on u.id=s.uid where digest=:d and not revoked and expires>now() and active for update of s""",
+        """select s.id,s.uid from sessions s join users u on u.id=s.uid where digest=:d and not revoked and expires>now() and active and verified for update of s""",
         d=digest(x.token),
     )
     require(s, "Invalid refresh token", 401)

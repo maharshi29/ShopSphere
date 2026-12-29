@@ -167,6 +167,7 @@ def access(uid: int, sid: int) -> str:
 
 
 def decode(raw: str) -> dict:
+    require(len(raw) <= 2048, "Invalid token", 401)
     try:
         data = jwt.decode(
             raw,
@@ -176,9 +177,21 @@ def decode(raw: str) -> dict:
             issuer="shopsphere",
             options={"require": ["exp", "iat", "sub", "sid", "purpose"]},
         )
-        require(data["purpose"] == "access", "Invalid token", 401)
+        sub, sid = data["sub"], data["sid"]
+        require(
+            data["purpose"] == "access"
+            and isinstance(sub, str)
+            and 1 <= len(sub) <= 10
+            and sub.isascii()
+            and sub.isdecimal()
+            and 0 < int(sub) <= 2147483647
+            and type(sid) is int
+            and 0 < sid <= 2147483647,
+            "Invalid token",
+            401,
+        )
         return data
-    except jwt.InvalidTokenError:
+    except (jwt.InvalidTokenError, TypeError, ValueError, OverflowError):
         raise HTTPException(401, "Invalid or expired token") from None
 
 
@@ -189,13 +202,16 @@ async def optional(
         HTTPAuthorizationCredentials | None, Depends(HTTPBearer(auto_error=False))
     ],
 ) -> dict:
+    require(
+        len(request.headers.getlist("authorization")) <= 1, "Invalid authorization", 401
+    )
     if not auth:
         require("authorization" not in request.headers, "Invalid authorization", 401)
         return {}
     data = decode(auth.credentials)
     user = await db.one(
         """select u.id,u.email,u.name,u.role,u.verified,u.active,u.photo,u.preferences,s.id sid
-    from users u join sessions s on s.uid=u.id where u.id=:uid and s.id=:sid and u.active and not s.revoked and s.expires>now()""",
+    from users u join sessions s on s.uid=u.id where u.id=:uid and s.id=:sid and u.active and u.verified and not s.revoked and s.expires>now()""",
         uid=int(data["sub"]),
         sid=data["sid"],
     )

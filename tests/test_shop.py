@@ -74,7 +74,16 @@ def test_shipping():
 
 @pytest.mark.parametrize(
     "field,value",
-    [("exp", 0), ("aud", "other"), ("purpose", "reset"), ("iss", "other")],
+    [
+        ("exp", 0),
+        ("aud", "other"),
+        ("purpose", "reset"),
+        ("iss", "other"),
+        ("sub", "not-an-id"),
+        ("sub", "2147483648"),
+        ("sid", True),
+        ("sid", -1),
+    ],
 )
 def test_claims(field, value):
     data = jwt.decode(access(1, 2), cfg.secret, algorithms=["HS256"], audience="store")
@@ -236,6 +245,7 @@ async def test_catalogue(client):
     ] == 5
     await req(c, "DELETE", path, h=a)
     await req(c, "GET", f"products/{pid}", status=404)
+    assert (await c.get("http://test" + img["path"])).status_code == 404
 
 
 async def test_operations(client):

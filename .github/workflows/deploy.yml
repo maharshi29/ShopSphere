@@ -5,7 +5,8 @@ permissions:
   id-token: write
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_ECS_DEMO == 'true'
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     environment: approved-demo
     env:
@@ -14,14 +15,14 @@ jobs:
       REPOSITORY: ${{ vars.ECR_URI }}
       TASK: ${{ vars.TASK_FAMILY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: ${{ secrets.DEPLOY_ROLE }}
           aws-region: ${{ vars.AWS_REGION }}
-      - uses: aws-actions/amazon-ecr-login@v2
+      - uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2
       - run: |
           set -eu
           : "${CLUSTER:?Missing cluster}" "${SERVICE:?Missing service}" "${REPOSITORY:?Missing registry}" "${TASK:?Missing task definition}"

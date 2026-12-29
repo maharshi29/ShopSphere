@@ -5,6 +5,8 @@
 | Browse, search, reviews read | Yes | Yes | Yes | Yes |
 | Basket | Guest secret | Own | Own | Own |
 | Addresses, wishlist, sessions | No | Own | Own | Own |
+| Current profile photo | No | Own | Own | Own |
+| Images of active products | Yes | Yes | Yes | Yes |
 | Order details, invoice, cancellation, request return | No | Own | Operational access | Operational access |
 | Catalogue writes, fulfilment, moderation, return decisions | No | No | Yes | Yes |
 | Roles, coupons, analytics, arbitrary partial refunds, audit | No | No | No | Yes |

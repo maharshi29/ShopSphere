@@ -30,6 +30,14 @@ coverage.xml
 .secrets/
 secrets/
 *.env
+requirements-audit.txt
+.netrc
+.npmrc
+.pypirc
+id_rsa
+id_ed25519
+*.tfstate*
+*.tfvars
 
 # Local portfolio notes and superseded delivery reports
 /RESUME_PROJECT.md
