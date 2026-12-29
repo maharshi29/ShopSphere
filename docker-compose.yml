@@ -87,7 +87,7 @@ services:
     build: {context: ., target: testing}
     profiles: [test]
   mailpit:
-    image: axllent/mailpit:v1.27.8
+    image: axllent/mailpit:v1.35.1
     ports: ["127.0.0.1:8025:8025"]
   edge:
     image: nginx:alpine
