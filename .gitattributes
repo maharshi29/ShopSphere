@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.png binary
+# The storefront is first-party application code, despite the demo directory.
+demo/** -linguist-vendored -linguist-documentation linguist-detectable
