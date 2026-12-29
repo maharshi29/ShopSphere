@@ -1,0 +1,88 @@
+Created .env. Keep it private.
+waiting for server to start.... done
+server started
+{"ready":true}POST auth/register 201
+POST auth/verify 200
+POST auth/login 200
+POST auth/login 200
+GET admin/analytics 200
+POST admin/categories 200
+POST admin/products 200
+POST admin/products/201/images 200
+POST admin/products/201/variants 200
+POST admin/inventory/401 200
+POST admin/coupons 200
+GET products 200
+GET products?q=laptop&minimum=100000&maximum=6000000 200
+GET products/193 200
+PUT wishlist/385 200
+POST cart/items 200
+POST cart/items 200
+PUT cart/coupon 200
+POST addresses 200
+POST checkout 201
+GET cart 200
+POST checkout 201
+POST payments/501/simulate?outcome=CAPTURED 200
+POST payments/501/simulate?outcome=CAPTURED 200
+GET orders/501 200
+GET cart 200
+GET admin/inventory/401 200
+GET admin/analytics 200
+GET orders/501/invoice 200
+GET orders 200
+POST admin/orders/501/PROCESSING 200
+POST admin/orders/501/SHIPPED 200
+POST admin/orders/501/DELIVERED 200
+GET orders/501 200
+PUT products/193/reviews 200
+POST orders/501/return 200
+POST admin/returns/501/APPROVED 200
+POST admin/returns/501/PICKED_UP 200
+POST admin/returns/501/RECEIVED 200
+GET orders/501 200
+GET admin/inventory/401 200
+GET admin/analytics 200
+GET admin/audit 200
+PASS 501
+restart PASS
+PASS
+(node:716) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{
+  iterations: { total: 1, pending: 0, failed: 0 },
+  items: { total: 23, pending: 0, failed: 0 },
+  scripts: { total: 23, pending: 0, failed: 0 },
+  prerequests: { total: 23, pending: 0, failed: 0 },
+  requests: { total: 23, pending: 0, failed: 0 },
+  tests: { total: 23, pending: 0, failed: 0 },
+  assertions: { total: 24, pending: 0, failed: 0 },
+  testScripts: { total: 23, pending: 0, failed: 0 },
+  prerequestScripts: { total: 0, pending: 0, failed: 0 }
+}
+................................                                         [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name               Stmts   Miss  Cover
+--------------------------------------
+app/__init__.py        0      0   100%
+app/analytics.py      38      0   100%
+app/auth.py          169      0   100%
+app/basket.py        132      1    99%
+app/catalog.py       133      1    99%
+app/config.py         39      0   100%
+app/core.py          127      6    95%
+app/main.py          100     11    89%
+app/media.py          85     21    75%
+app/orders.py        275     12    96%
+app/providers.py      44      1    98%
+app/responses.py      30      0   100%
+app/seed.py           35      3    91%
+app/worker.py        134     26    81%
+--------------------------------------
+TOTAL               1341     82    94%
+Required test coverage of 85% reached. Total coverage: 93.89%
+32 passed in 7.16s
+waiting for server to shut down.... done
+server stopped

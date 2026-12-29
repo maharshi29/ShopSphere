@@ -1,0 +1,111 @@
+name: shopsphere
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    PG_HOST: db
+    PG_USER: shop
+    PG_DB: shop
+    PG_PORT: 5432
+    REDIS_URL: redis://redis:6379/0
+    SMTP_HOST: mailpit
+    SMTP_PORT: 1025
+    STORAGE_URL: ${COMPOSE_STORAGE_URL:-}
+  volumes: [uploads:/shop/uploads]
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+  stop_grace_period: 30s
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_DB: shop
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup.py}
+    healthcheck:
+      test: ["CMD","pg_isready","-U","shop","-d","shop"]
+      interval: 3s
+      retries: 30
+    volumes: [pg:/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes: [redis:/data]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      retries: 30
+  api:
+    <<: *app
+    command: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --no-access-log"
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready')"]
+      interval: 5s
+      retries: 25
+  worker:
+    <<: *app
+    command: celery -A app.worker:celery worker -l INFO -c 2
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.worker:celery inspect ping -d celery@$$HOSTNAME --timeout 5 | grep -q pong"]
+      interval: 30s
+      timeout: 12s
+      start_period: 10s
+      retries: 3
+    depends_on:
+      api: {condition: service_healthy}
+  beat:
+    <<: *app
+    command: celery -A app.worker:celery beat -l INFO -s /tmp/schedule
+    depends_on:
+      api: {condition: service_healthy}
+      worker: {condition: service_healthy}
+  tests:
+    <<: *app
+    build: {context: ., target: testing}
+    profiles: [test]
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    ports: ["127.0.0.1:8025:8025"]
+  edge:
+    image: nginx:alpine
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:8080:80"]
+    volumes: ["./infrastructure/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro"]
+  storage:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    profiles: [storage]
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: shopsphere
+      MINIO_ROOT_PASSWORD: ${STORAGE_PASSWORD}
+    volumes: [objects:/data]
+    ports: ["127.0.0.1:9001:9001"]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    entrypoint: ["/bin/sh","-c"]
+    command: ['umask 077; printf "%s" "$$METRICS_TOKEN" >/tmp/bearer; exec /bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus']
+    environment:
+      METRICS_TOKEN: ${METRICS_TOKEN}
+    volumes: ["./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro",metrics:/prometheus]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:12.1.1
+    profiles: [monitoring]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${DEMO_PASSWORD}
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - ./infrastructure/monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./infrastructure/monitoring/dashboard.json:/var/lib/grafana/dashboards/shop.json:ro
+      - grafana:/var/lib/grafana
+volumes:
+  pg: {}
+  redis: {}
+  uploads: {}
+  metrics: {}
+  grafana: {}
+  objects: {}

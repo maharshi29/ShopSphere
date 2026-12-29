@@ -1,0 +1,108 @@
+[2026-12-28 21:27:23,590] 73d8131ae1d3/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-28 21:27:23,590] 73d8131ae1d3/INFO/locust.main: Run time limit set to 12 seconds
+[2026-12-28 21:27:23,590] 73d8131ae1d3/INFO/locust.runners: Ramping to 10 users at a rate of 5.00 per second
+[2026-12-28 21:27:24,592] 73d8131ae1d3/INFO/locust.runners: All users spawned: {"Store": 10} (10 total users)
+[2026-12-28 21:27:35,455] 73d8131ae1d3/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-28 21:27:35,471] 73d8131ae1d3/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/v1/admin/analytics                                                            5     0(0.00%) |     31      11      99     15 |    0.42        0.00
+POST     /api/v1/auth/login                                                                10     0(0.00%) |    156     138     175    160 |    0.84        0.00
+GET      /api/v1/cart                                                                      51     0(0.00%) |      4       2      16      3 |    4.30        0.00
+POST     /api/v1/cart/items                                                                51     0(0.00%) |      5       2      26      4 |    4.30        0.00
+POST     /api/v1/checkout                                                                  51     0(0.00%) |      7       4      21      6 |    4.30        0.00
+GET      /api/v1/orders                                                                    51     0(0.00%) |      4       2      16      4 |    4.30        0.00
+GET      /api/v1/products                                                                 184     0(0.00%) |      5       1      74      3 |   15.53        0.00
+GET      /api/v1/products/3                                                                89     0(0.00%) |      5       1      53      4 |    7.51        0.00
+GET      /api/v1/products?q=laptop                                                        138     0(0.00%) |      4       1      49      4 |   11.64        0.00
+POST     cancel                                                                            51     0(0.00%) |      6       3      25      5 |    4.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       681     0(0.00%) |      7       1     175      4 |   57.46        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/v1/admin/analytics                                                                15     17     17     99     99     99     99     99     99     99     99      5
+POST     /api/v1/auth/login                                                                    160    160    170    170    175    175    175    175    175    175    175     10
+GET      /api/v1/cart                                                                            3      4      4      4      5      6     15     16     16     16     16     51
+POST     /api/v1/cart/items                                                                      4      5      5      6      8     11     14     26     26     26     26     51
+POST     /api/v1/checkout                                                                        6      7      8     10     11     14     19     21     21     21     21     51
+GET      /api/v1/orders                                                                          4      4      5      6      9     12     12     16     16     16     16     51
+GET      /api/v1/products                                                                        3      4      6      6      8     11     19     26     74     74     74    184
+GET      /api/v1/products/3                                                                      4      5      5      6      8     11     20     53     53     53     53     89
+GET      /api/v1/products?q=laptop                                                               4      5      5      6      7     15     20     22     49     49     49    138
+POST     cancel                                                                                  5      6      8      9      9     12     21     25     25     25     25     51
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              4      5      6      6     10     15     49    150    175    175    175    681
+
+.venv/lib/python3.12/site-packages/locust/user/users.py:35: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import ConnectionError
+.venv/lib/python3.12/site-packages/locust/contrib/fasthttp.py:30: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import CompatRequest, CompatResponse, ConnectionError, UserAgent
+[2026-12-28 21:27:35,816] 73d8131ae1d3/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-28 21:27:35,817] 73d8131ae1d3/INFO/locust.main: Run time limit set to 18 seconds
+[2026-12-28 21:27:35,817] 73d8131ae1d3/INFO/locust.runners: Ramping to 50 users at a rate of 10.00 per second
+[2026-12-28 21:27:39,820] 73d8131ae1d3/INFO/locust.runners: All users spawned: {"Store": 50} (50 total users)
+[2026-12-28 21:27:53,662] 73d8131ae1d3/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-28 21:27:53,679] 73d8131ae1d3/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/v1/products                                                                1304     0(0.00%) |      4       1      84      2 |   73.08        0.00
+GET      /api/v1/products/3                                                               694     0(0.00%) |      4       1      83      2 |   38.90        0.00
+GET      /api/v1/products?q=laptop                                                        995     0(0.00%) |      5       1      83      2 |   55.77        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2993     0(0.00%) |      4       1      84      2 |  167.75        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/v1/products                                                                        2      3      4      4      7     16     30     57     84     84     84   1304
+GET      /api/v1/products/3                                                                      2      3      4      4      6     16     31     68     83     83     83    694
+GET      /api/v1/products?q=laptop                                                               2      3      4      4      7     19     52     62     83     83     83    995
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              2      3      4      4      7     16     33     61     83     84     84   2993
+
+.venv/lib/python3.12/site-packages/locust/user/users.py:35: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import ConnectionError
+.venv/lib/python3.12/site-packages/locust/contrib/fasthttp.py:30: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import CompatRequest, CompatResponse, ConnectionError, UserAgent
+[2026-12-28 21:27:54,018] 73d8131ae1d3/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-28 21:27:54,018] 73d8131ae1d3/INFO/locust.main: Run time limit set to 18 seconds
+[2026-12-28 21:27:54,018] 73d8131ae1d3/INFO/locust.runners: Ramping to 100 users at a rate of 10.00 per second
+[2026-12-28 21:28:03,026] 73d8131ae1d3/INFO/locust.runners: All users spawned: {"Store": 100} (100 total users)
+[2026-12-28 21:28:11,863] 73d8131ae1d3/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-28 21:28:11,880] 73d8131ae1d3/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/v1/products                                                                2209     0(0.00%) |      7       1     122      2 |  123.80        0.00
+GET      /api/v1/products/3                                                              1082     0(0.00%) |      6       1     107      2 |   60.64        0.00
+GET      /api/v1/products?q=laptop                                                       1676     0(0.00%) |      7       1     107      2 |   93.93        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      4967     0(0.00%) |      6       1     122      2 |  278.37        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/v1/products                                                                        2      3      4      5     16     41     66     86    100    120    120   2209
+GET      /api/v1/products/3                                                                      2      3      4      4     13     30     55     67     98    107    107   1082
+GET      /api/v1/products?q=laptop                                                               2      3      4      5     17     36     69     93    107    107    107   1676
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              2      3      4      5     16     35     65     86    100    120    120   4967
+
+ count
+-------
+   554
+(1 row)
+
+  status  | complete
+----------+----------
+ REFUNDED | t
+(1 row)
+
+ count
+-------
+     0
+(1 row)
+
+waiting for server to shut down.... done
+server stopped

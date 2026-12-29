@@ -1,0 +1,27 @@
+waiting for server to start.... done
+server started
+................................                                         [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name               Stmts   Miss  Cover   Missing
+------------------------------------------------
+app/__init__.py        0      0   100%
+app/analytics.py      38      0   100%
+app/auth.py          169      0   100%
+app/basket.py        132      1    99%   129
+app/catalog.py       133      1    99%   148
+app/config.py         39      0   100%
+app/core.py          127      6    95%   94-95, 118, 133-134, 145
+app/main.py          100     11    89%   39-41, 69, 95, 110, 113-115, 174-175
+app/media.py          85     21    75%   58-59, 71-73, 76, 80-89, 96-101, 112, 114-121
+app/orders.py        275     12    96%   199-214, 340-341, 415, 584, 634
+app/providers.py      44      1    98%   24
+app/responses.py      30      0   100%
+app/seed.py           35      3    91%   12, 21, 80
+app/worker.py        134     26    81%   41-57, 62, 98, 125, 137, 199, 240-246, 257
+------------------------------------------------
+TOTAL               1341     82    94%
+32 passed in 7.83s
+waiting for server to shut down.... done
+server stopped
