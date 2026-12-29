@@ -47,7 +47,7 @@ jobs:
           docker build -t shop:check .
           docker run -d --name smoke --network host --env-file .env -e POSTGRES_PASSWORD shop:check
           curl --retry 12 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8000/health/ready
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage.xml
