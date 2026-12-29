@@ -13,14 +13,22 @@ pw = next(
 with sync_playwright() as p:
     b = p.chromium.launch(headless=True, executable_path=os.getenv("CHROMIUM_PATH"))
     page = b.new_page(viewport={"width": 1360, "height": 920})
-    page.set_default_timeout(4500)
+    page.set_default_timeout(10000)
     errors = []
+
+    def check_policy(message):
+        if "content security policy" in message.text.lower():
+            errors.append(message.text)
+
     page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", check_policy)
     page.on("dialog", lambda d: d.accept())
     page.goto("http://127.0.0.1:8000")
 
     def click(s):
         page.get_by_role("button", name=s, exact=True).first.click()
+        # The store ignores a second action while its API request is pending.
+        page.locator("body.busy").wait_for(state="detached")
 
     def login(name):
         click("Sign in")
@@ -37,6 +45,7 @@ with sync_playwright() as p:
     page.wait_for_selector('h3:text("Laptop")')
     click("View →")
     click("Add to bag")
+    page.get_by_text("Added to bag", exact=True).wait_for()
     click("Bag")
     page.wait_for_selector("text=Sign in to checkout")
     login("buyer92")
