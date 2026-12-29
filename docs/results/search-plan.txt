@@ -1,0 +1,8 @@
+Seq Scan on products  (cost=0.00..11.50 rows=20 width=4) (actual time=0.010..0.066 rows=20 loops=1)
+  Filter: (search @@ '''laptop'''::tsquery)
+  Rows Removed by Filter: 181
+  Buffers: shared hit=9
+Planning:
+  Buffers: shared hit=133
+Planning Time: 0.918 ms
+Execution Time: 0.087 ms

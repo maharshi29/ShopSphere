@@ -1,0 +1,627 @@
+{
+  "info": {
+    "name": "ShopSphere seeded journey",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Customer login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"buyer1@example.com\", \"password\": \"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              "pm.environment.set('token',pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/products?q=laptop",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Address",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/addresses",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              "pm.environment.set('address',pm.response.json()[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Save",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/wishlist/5",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Move",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/wishlist/5/move",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quote",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/cart",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reserve",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/checkout",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"address\": \"{{address}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              "pm.environment.set('order',pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Capture",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/payments/{{order}}/simulate?outcome=CAPTURED",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check status",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/orders/{{order}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invoice",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/orders/{{order}}/invoice",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in as admin",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"admin@example.com\", \"password\": \"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              "pm.environment.set('token',pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROCESSING",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/admin/orders/{{order}}/PROCESSING",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SHIPPED",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/admin/orders/{{order}}/SHIPPED",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELIVERED",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/admin/orders/{{order}}/DELIVERED",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/admin/analytics",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer login again",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"buyer1@example.com\", \"password\": \"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              "pm.environment.set('token',pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Review",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/products/3/reviews",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"rating\": 5, \"body\": \"Excellent purchase\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Request return",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/orders/{{order}}/return",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"reason\": \"Demonstration return\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin login again",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"admin@example.com\", \"password\": \"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              "pm.environment.set('token',pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "APPROVED",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/admin/returns/{{order}}/APPROVED",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PICKED_UP",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/admin/returns/{{order}}/PICKED_UP",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "RECEIVED",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/admin/returns/{{order}}/RECEIVED",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refund",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/orders/{{order}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+              "pm.test('Refunded',()=>pm.expect(pm.response.json().payment).to.equal('REFUNDED'));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

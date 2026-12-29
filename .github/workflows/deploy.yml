@@ -1,0 +1,37 @@
+name: Manual ECS demo deployment
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: approved-demo
+    env:
+      CLUSTER: ${{ vars.CLUSTER }}
+      SERVICE: ${{ vars.SERVICE }}
+      REPOSITORY: ${{ vars.ECR_URI }}
+      TASK: ${{ vars.TASK_FAMILY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.DEPLOY_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@v2
+      - run: |
+          set -eu
+          : "${CLUSTER:?Missing cluster}" "${SERVICE:?Missing service}" "${REPOSITORY:?Missing registry}" "${TASK:?Missing task definition}"
+          docker build -t "$REPOSITORY:$GITHUB_SHA" .
+          docker push "$REPOSITORY:$GITHUB_SHA"
+          aws ecs describe-task-definition --task-definition "$TASK" --query taskDefinition > current.json
+          jq -e '.containerDefinitions[] | select(.name=="api")' current.json > /dev/null
+          jq --arg image "$REPOSITORY:$GITHUB_SHA" 'del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,.registeredAt,.registeredBy) | (.containerDefinitions[] | select(.name=="api").image)=$image' current.json > next.json
+          arn=$(aws ecs register-task-definition --cli-input-json file://next.json --query taskDefinition.taskDefinitionArn --output text)
+          aws ecs update-service --cluster "$CLUSTER" --service "$SERVICE" --task-definition "$arn" > /dev/null
+          aws ecs wait services-stable --cluster "$CLUSTER" --services "$SERVICE"
+          deployed=$(aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" --query 'services[0].taskDefinition' --output text)
+          test "$deployed" = "$arn"

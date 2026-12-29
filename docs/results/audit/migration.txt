@@ -1,0 +1,16 @@
+waiting for server to start.... done
+server started
+INSERT 0 1
+INSERT 0 1
+ version_num | uid | pending_order
+-------------+-----+---------------
+ 002         |   1 |
+(1 row)
+
+ version_num | uid
+-------------+-----
+ 001         |   1
+(1 row)
+
+waiting for server to shut down.... done
+server stopped

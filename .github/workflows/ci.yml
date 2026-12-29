@@ -1,0 +1,53 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: shop
+          POSTGRES_DB: shop
+          POSTGRES_PASSWORD: ephemeral-ci
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U shop" --health-interval 3s --health-timeout 3s --health-retries 15
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      POSTGRES_PASSWORD: ephemeral-ci
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          python scripts/setup.py
+          uv sync --frozen
+          uv run ruff format --check .
+          uv run ruff check .
+          uv run mypy app
+          uv run alembic upgrade head
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+          uv run python -m scripts.reference
+          git diff --exit-code -- docs/API_REFERENCE.md docs/ER.md docs/openapi.json postman
+          node --check demo/app.js
+          uv run python -m pytest --cov=app --cov-report=term --cov-report=xml --cov-fail-under=85
+          uv export --frozen --no-dev --no-emit-project --no-hashes > /tmp/runtime.txt
+          uv run pip-audit --disable-pip --no-deps -r /tmp/runtime.txt
+          docker compose --profile '*' config -q
+          docker build -t shop:check .
+          docker run -d --name smoke --network host --env-file .env -e POSTGRES_PASSWORD shop:check
+          curl --retry 12 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8000/health/ready
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml
