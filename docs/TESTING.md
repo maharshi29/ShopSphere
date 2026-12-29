@@ -34,6 +34,17 @@ Read tests/test_shop.py in this order. Arithmetic and JWT tests are deterministi
 
 Coverage uses C tracing with thread and greenlet concurrency to follow SQLAlchemy context switches. It reports executed statements, not branch, browser or operational coverage. [Raw output](results/pytest.txt). The first default tracing run undercounted resumed coroutine bodies. Keep the configured tracer for comparability.
 
-For a live HTTP test, use `uv run python scripts/acceptance.py` with API, Mailpit, Redis, Beat and worker running. It creates a unique customer, product and order each time. Inspect [live results](results/clean-acceptance.txt). For optional browser checks install Playwright and Chromium in a separate development environment, then run scripts/browser_smoke.py from the repository root. It changes synthetic order history. Set CHROMIUM_PATH for a custom binary or SHOP_SCREENSHOTS=1 to update the two README screenshots. The hosted check used an explicit headless Chromium executable.
+For a live HTTP test, use `uv run python scripts/acceptance.py` with API, Mailpit, Redis, Beat and worker running. It creates a unique customer, product and order each time. Inspect [earlier live results](results/clean-acceptance.txt).
+
+## Browser check
+
+Run against a seeded demo with no other active shoppers. The test changes synthetic order history. It waits for pending requests, checks the full buyer and admin journey, tests a 390-pixel viewport and fails on page errors or content security policy violations.
+
+```sh
+uv run --frozen --with playwright==1.66.1 playwright install chromium
+uv run --frozen --with playwright==1.66.1 python scripts/browser_smoke.py
+```
+
+For an existing Chromium or Edge installation, set `CHROMIUM_PATH` to its executable and skip the install command. Set `SHOP_SCREENSHOTS=1` to refresh the README screenshots.
 
 Regenerate API and database references with `uv run python -m scripts.reference`. Check Compose without a daemon using `docker compose --profile '*' config -q`. For a dependency check, export runtime pins via uv export --frozen --no-dev --no-emit-project --no-hashes and use pip-audit --disable-pip --no-deps -r on that output. Keep scans current.
