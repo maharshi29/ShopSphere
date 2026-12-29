@@ -8,6 +8,8 @@ The lowest-risk demonstration is a local screen share. For a temporary private A
 
 ## Proposed managed architecture
 
+The manual deployment job stays disabled until an administrator sets the repository variable `ENABLE_ECS_DEMO` to `true`. Configure the environment restrictions and OIDC trust policy below before opting in.
+
 ```mermaid
 flowchart TD
  User[HTTPS] --> ALB[ALB with ACM]

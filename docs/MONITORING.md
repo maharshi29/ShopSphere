@@ -1,6 +1,6 @@
 # Observability lab
 
-Run `docker compose --profile monitoring up -d`. Open Grafana on port 3000 as admin with DEMO_PASSWORD and choose ShopSphere operations. Prometheus scrapes the internal API every 15 seconds using METRICS_TOKEN. Nginx blocks /metrics. Keep all management ports private.
+Run `python scripts/setup.py` and `docker compose --profile monitoring up -d`. Open Grafana on port 3000 as admin with GRAFANA_PASSWORD and choose ShopSphere operations. Setup adds the independent password to older .env files while preserving existing values. Existing Grafana volumes keep the previously initialized password. Change it in Grafana if it was shared with a demo account. Prometheus scrapes the internal API every 15 seconds using METRICS_TOKEN. Nginx blocks /metrics. Keep all management ports private.
 
 Generate traffic with a catalogue search, repeat it and place a simulated order. Inspect request count by route template, p95, cache hits, busy pool connections, active requests, order/payment outcomes and outbox sent, pending and failed counts. Per-process counters reset on restart. Business counters increment before commit and must never replace settlement reports. Celery results appear in task logs. The mail gauge covers outbox work only.
 

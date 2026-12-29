@@ -47,4 +47,4 @@ uv run --frozen --with playwright==1.66.1 python scripts/browser_smoke.py
 
 For an existing Chromium or Edge installation, set `CHROMIUM_PATH` to its executable and skip the install command. Set `SHOP_SCREENSHOTS=1` to refresh the README screenshots.
 
-Regenerate API and database references with `uv run python -m scripts.reference`. Check Compose without a daemon using `docker compose --profile '*' config -q`. For a dependency check, export runtime pins via uv export --frozen --no-dev --no-emit-project --no-hashes and use pip-audit --disable-pip --no-deps -r on that output. Keep scans current.
+Regenerate API and database references with `uv run python -m scripts.reference`. Check Compose without a daemon using `docker compose --profile '*' config -q`. To reproduce the Python dependency audit, export all locked pins with `uv export --frozen --no-emit-project --no-hashes -o requirements-audit.txt` and run `uv run pip-audit --disable-pip --no-deps -r requirements-audit.txt`.

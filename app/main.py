@@ -77,11 +77,8 @@ async def failed(request, exc):
 
 @app.exception_handler(RequestValidationError)
 async def invalid(request, exc):
-    return error(
-        request,
-        422,
-        "Check fields " + ", ".join(str(e["loc"][-1]) for e in exc.errors()),
-    )
+    # Arbitrary JSON keys and parser details can include sensitive input.
+    return error(request, 422, "Invalid request fields")
 
 
 @app.exception_handler(IntegrityError)
@@ -108,8 +105,13 @@ async def trace(request: Request, call_next):
     active.inc()
     category = None
     try:
-        if (
-            int(request.headers.get("content-length", 0)) > 2200000
+        lengths = request.headers.getlist("content-length")
+        length = lengths[0] if lengths else "0"
+        if len(lengths) > 1 or not length.isascii() or not length.isdecimal():
+            response = error(request, 400, "Invalid content length")
+        elif (
+            len(length) > 10
+            or int(length) > 2200000
             or "transfer-encoding" in request.headers
         ):
             response = error(request, 413, "Body too large or missing length")
@@ -191,7 +193,8 @@ async def ready():
 @app.get("/metrics", include_in_schema=False)
 async def metrics(request: Request):
     require(
-        hmac.compare_digest(
+        len(request.headers.getlist("authorization")) == 1
+        and hmac.compare_digest(
             request.headers.get("authorization", "").encode(),
             ("Bearer " + cfg.metrics_token).encode(),
         ),

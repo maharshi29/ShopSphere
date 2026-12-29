@@ -35,3 +35,10 @@ coverage.xml
 .github/
 postman/
 *.md
+.netrc
+.npmrc
+.pypirc
+id_rsa
+id_ed25519
+*.tfstate*
+*.tfvars

@@ -1,8 +1,29 @@
 name: shopsphere
 x-app: &app
   build: .
-  env_file: .env
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
   environment:
+    MODE: ${MODE:-development}
+    SECRET: ${SECRET:?Run scripts/setup.py}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup.py}
+    METRICS_TOKEN: ${METRICS_TOKEN:?Run scripts/setup.py}
+    DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    ALLOWED_HOSTS: '${ALLOWED_HOSTS:-["localhost","127.0.0.1","api"]}'
+    TTL: ${TTL:-45}
+    TAX_BPS: ${TAX_BPS:-500}
+    STANDARD: ${STANDARD:-5900}
+    EXPRESS: ${EXPRESS:-12900}
+    FREE_AT: ${FREE_AT:-150000}
+    HOLD_MINUTES: ${HOLD_MINUTES:-15}
+    RETURN_DAYS: ${RETURN_DAYS:-14}
+    TASK_SECONDS: ${TASK_SECONDS:-120}
+    SENDER: ${SENDER:-orders@shopsphere.example}
+    STORAGE_PASSWORD: ${STORAGE_PASSWORD:-}
+    BUCKET: ${BUCKET:-shopsphere}
+    RAZOR_KEY: ${RAZOR_KEY:-}
+    RAZOR_SECRET: ${RAZOR_SECRET:-}
+    WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
     PG_HOST: db
     PG_USER: shop
     PG_DB: shop
@@ -96,7 +117,7 @@ services:
     image: grafana/grafana:12.1.1
     profiles: [monitoring]
     environment:
-      GF_SECURITY_ADMIN_PASSWORD: ${DEMO_PASSWORD}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Run scripts/setup.py}
     ports: ["127.0.0.1:3000:3000"]
     volumes:
       - ./infrastructure/monitoring/provisioning:/etc/grafana/provisioning:ro

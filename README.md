@@ -1,6 +1,7 @@
 # ShopSphere
 
 [![CI](https://github.com/maharshi29/ShopSphere/actions/workflows/ci.yml/badge.svg)](https://github.com/maharshi29/ShopSphere/actions/workflows/ci.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [Architecture](docs/ARCHITECTURE.md) · [API reference](docs/API_REFERENCE.md) · [Demo walkthrough](docs/DEMO_GUIDE.md) · [Security](SECURITY.md)
 
 A FastAPI storefront and operations console for an Indian online store. ShopSphere models stock reservations, payments, deliveries, returns and refunds. The demo uses synthetic data, integer paise for money and simulated payments and shipping.
@@ -56,7 +57,7 @@ flowchart LR
 
 ## Verification
 
-The local Docker run passed **40 tests with 94.04% application statement coverage** using Python 3.12, PostgreSQL 16 and Redis 7. The [tests](tests/) exercise last-unit contention, coupon limits, duplicate payments, concurrent refunds, session revocation and unavailable dependencies. A separate [HTTP journey](scripts/acceptance.py) verifies order emails, stock balances and revenue after a full refund.
+The local Docker run passed **49 tests with 94.16% application statement coverage** using Python 3.12, PostgreSQL 16 and Redis 7. The [tests](tests/) exercise last-unit contention, coupon limits, duplicate payments, concurrent refunds, private media access, session revocation and unavailable dependencies. A separate [HTTP journey](scripts/acceptance.py) verifies order emails, stock balances and revenue after a full refund.
 
 ```sh
 docker compose run --rm --build tests
@@ -67,3 +68,9 @@ The suite creates and drops its own randomly named database. The HTTP and browse
 ## Scope
 
 This is a local portfolio project by [Maharshi Patel](https://github.com/maharshi29). Keep the demo and its email inbox on a trusted machine. Live commerce is disabled. The [deployment guide](docs/DEPLOYMENT.md) describes a proposed AWS setup. No live payment processing or cloud deployment is claimed.
+
+## License and security
+
+Copyright © 2026 Maharshi Patel. ShopSphere is available under the [MIT License](LICENSE). Keep its copyright and permission notices with copies or substantial portions of the software. Third-party dependencies retain their own licenses.
+
+Please use [private security reporting](https://github.com/maharshi29/ShopSphere/security/advisories/new) for security issues. Read the [security policy](SECURITY.md) before running the demo or contributing changes.
