@@ -114,7 +114,7 @@ services:
     volumes: ["./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro",metrics:/prometheus]
     ports: ["127.0.0.1:9090:9090"]
   grafana:
-    image: grafana/grafana:12.1.1
+    image: grafana/grafana:13.4.1
     profiles: [monitoring]
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Run scripts/setup.py}
