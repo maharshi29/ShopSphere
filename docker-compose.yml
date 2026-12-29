@@ -105,7 +105,7 @@ services:
     volumes: [objects:/data]
     ports: ["127.0.0.1:9001:9001"]
   prometheus:
-    image: prom/prometheus:v3.5.0
+    image: prom/prometheus:v3.17.0
     profiles: [monitoring]
     entrypoint: ["/bin/sh","-c"]
     command: ['umask 077; printf "%s" "$$METRICS_TOKEN" >/tmp/bearer; exec /bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus']
