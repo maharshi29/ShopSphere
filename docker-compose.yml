@@ -39,7 +39,7 @@ x-app: &app
   stop_grace_period: 30s
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_USER: shop
       POSTGRES_DB: shop
